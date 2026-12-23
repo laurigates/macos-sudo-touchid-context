@@ -30,7 +30,7 @@ EOF
     ;;
 stock)
     out="$root/docs/images/dialog-stock.png"
-    if ! grep -v '^[[:space:]]*#' /etc/pam.d/sudo_local 2>/dev/null | grep -qE '[[:space:]]pam_tid\.so([[:space:]]|$)'; then
+    if ! grep -qE '[[:space:]]pam_tid\.so([[:space:]]|$)' < <(grep -v '^[[:space:]]*#' /etc/pam.d/sudo_local 2>/dev/null); then
         echo "screenshot: pam_tid.so is not the active sudo_local line; see README for switching" >&2
         exit 1
     fi

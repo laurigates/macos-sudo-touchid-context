@@ -33,7 +33,9 @@ if [[ -f "$sudo_local" ]] && grep -q "pam_tid_context\.so" "$sudo_local"; then
     fi
 fi
 
-if grep -v '^[[:space:]]*#' "$sudo_local" 2>/dev/null | grep -q 'pam_tid_context\.so'; then
+# Not `grep -v | grep -q`: under pipefail, grep -q closing the pipe early can fail
+# the pipeline, and this guard would then let the module be deleted.
+if grep -q 'pam_tid_context\.so' < <(grep -v '^[[:space:]]*#' "$sudo_local" 2>/dev/null); then
     die "sudo_local still references the module; not removing it"
 fi
 

@@ -3,6 +3,12 @@
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
+  "[c]": {
+    "editor.formatOnSave": false
+  },
+  "[objective-c]": {
+    "editor.formatOnSave": false
+  },
   "[markdown]": {
     "files.trimTrailingWhitespace": false
   }
